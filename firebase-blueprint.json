@@ -1,0 +1,155 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated student profile, onboarding preferences, and aggregate learning metrics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID owning this profile." },
+        "displayName": { "type": "string", "description": "Student display name." },
+        "email": { "type": "string", "description": "Optional student email (owner-only PII)." },
+        "studentClass": { "type": "string", "description": "Class/grade level (e.g., Class 12)." },
+        "board": { "type": "string", "description": "Curriculum board (e.g., CBSE, ICSE, State)." },
+        "subjects": { "type": "array", "description": "Selected subject names (max 12)." },
+        "language": { "type": "string", "enum": ["English", "Hindi", "Hinglish"], "description": "Preferred tutoring language." },
+        "onboardingDone": { "type": "boolean", "description": "Whether onboarding setup is complete." },
+        "streakDays": { "type": "integer", "description": "Current daily study streak." },
+        "xp": { "type": "integer", "description": "Accumulated learning experience points." },
+        "totalStudyMinutes": { "type": "integer", "description": "Total logged study minutes." },
+        "lessonsCompleted": { "type": "integer", "description": "Total completed lessons." },
+        "dailyGoalMinutes": { "type": "integer", "description": "Daily study goal in minutes." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "studentClass", "board", "subjects", "language", "onboardingDone", "streakDays", "xp", "totalStudyMinutes", "lessonsCompleted", "dailyGoalMinutes", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Persisted conversational AI Tutor message.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "subject": { "type": "string" },
+        "mode": { "type": "string", "enum": ["tutor", "notes", "quiz", "ncert", "scan"] },
+        "language": { "type": "string", "enum": ["English", "Hindi", "Hinglish"] },
+        "attachmentLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "sessionId", "role", "text", "subject", "mode", "language", "createdAt"]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Daily or weekly study planner task.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "priority": { "type": "string", "enum": ["High", "Medium", "Low"] },
+        "focusType": { "type": "string", "enum": ["Deep Work", "Notes", "Revision", "Exam Prep"] },
+        "durationMinutes": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "dayLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "subject", "timeSlot", "priority", "focusType", "durationMinutes", "completed", "dayLabel", "createdAt", "updatedAt"]
+    },
+    "SavedNote": {
+      "title": "SavedNote",
+      "description": "Notes saved from AI Tutor, Scan & Solve, or Chapters.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "content": { "type": "string" },
+        "source": { "type": "string", "enum": ["AI Tutor", "Scan & Solve", "Chapter"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "subject", "content", "source", "createdAt", "updatedAt"]
+    },
+    "ChapterProgress": {
+      "title": "ChapterProgress",
+      "description": "Per-chapter mastery and completion progress.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "masteryPercent": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "timeSpentMinutes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "subjectId", "chapterId", "masteryPercent", "completed", "timeSpentMinutes", "createdAt", "updatedAt"]
+    },
+    "ExamAttempt": {
+      "title": "ExamAttempt",
+      "description": "Completed mock exam attempt and performance report.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string" },
+        "title": { "type": "string" },
+        "totalQuestions": { "type": "integer" },
+        "correctAnswers": { "type": "integer" },
+        "scorePercent": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "weakTopics": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "subject", "title", "totalQuestions", "correctAnswers", "scorePercent", "durationSeconds", "weakTopics", "createdAt"]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "Logged focus or learning session used in weekly analytics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "dayOfWeek": { "type": "integer" },
+        "sessionType": { "type": "string", "enum": ["Pomodoro", "Chapter", "Exam", "Tutor"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "subject", "durationMinutes", "dayOfWeek", "sessionType", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Owner-only student profile and learning stats."
+    },
+    "/users/{userId}/chat_messages/{messageId}": {
+      "schema": { "$ref": "ChatMessage" },
+      "description": "Student's AI Tutor chat history."
+    },
+    "/users/{userId}/study_tasks/{taskId}": {
+      "schema": { "$ref": "StudyTask" },
+      "description": "Student's smart study planner tasks."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "SavedNote" },
+      "description": "Student's saved notes from Tutor, Scan, and Chapters."
+    },
+    "/users/{userId}/chapter_progress/{chapterKey}": {
+      "schema": { "$ref": "ChapterProgress" },
+      "description": "Per-chapter mastery and completion records."
+    },
+    "/users/{userId}/exam_attempts/{attemptId}": {
+      "schema": { "$ref": "ExamAttempt" },
+      "description": "Completed CBSE-style mock test attempts."
+    },
+    "/users/{userId}/study_sessions/{sessionId}": {
+      "schema": { "$ref": "StudySession" },
+      "description": "Logged study sessions for the weekly activity chart."
+    }
+  }
+}

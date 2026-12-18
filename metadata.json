@@ -1,0 +1,6 @@
+{
+  "name": "StudyOS",
+  "description": "AI-powered learning ecosystem for students featuring an interactive Gemini AI Tutor, NCERT/CBSE chapters, Scan & Solve, Smart Study Planner with Pomodoro timer, Green Glass Progress Dashboard, and Mock Exams.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
